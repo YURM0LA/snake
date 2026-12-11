@@ -21,10 +21,10 @@ SNAKE_COLOR = (0, 255, 0)
 
 SPEED = 20
 
-screen = None
-clock = None
-
 CENTER = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
+
+screen = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+clock = pygame.time.Clock()
 
 ALL_CELLS = {
     (x * GRID_SIZE, y * GRID_SIZE)
@@ -43,6 +43,7 @@ TURNS = {
     (pygame.K_RIGHT, DOWN): RIGHT,
 }
 
+
 class GameObject:
     """Базовый класс для игровых объектов."""
 
@@ -60,6 +61,7 @@ class GameObject:
         rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, color, rect)
         pygame.draw.rect(screen, BORDER_COLOR, rect, 1)
+
 
 class Apple(GameObject):
     """Класс, описывающий яблоко."""
@@ -80,6 +82,7 @@ class Apple(GameObject):
     def draw(self):
         """Отрисовывает яблоко на игровом поле."""
         self.draw_cell(self.position, self.body_color)
+
 
 class Snake(GameObject):
     """Класс, описывающий змейку."""
@@ -130,10 +133,8 @@ class Snake(GameObject):
         for position in self.positions[:-1]:
             self.draw_cell(position, self.body_color)
 
-        self.draw_cell(
-            self.get_head_position(),
-            self.body_color
-        )
+        self.draw_cell(self.get_head_position(), self.body_color)
+
 
 def handle_keys(game_object):
     """Обрабатывает нажатия клавиш управления."""
@@ -154,9 +155,10 @@ def handle_keys(game_object):
             if new_direction:
                 game_object.update_direction(new_direction)
 
+
 def main():
     """Запускает основной игровой цикл."""
-    global screen, clock
+    global screen
 
     pygame.init()
 
@@ -164,8 +166,6 @@ def main():
         (SCREEN_WIDTH, SCREEN_HEIGHT)
     )
     pygame.display.set_caption('Змейка')
-
-    clock = pygame.time.Clock()
 
     snake = Snake()
     apple = Apple()
@@ -192,6 +192,7 @@ def main():
         snake.draw()
 
         pygame.display.update()
+
 
 if __name__ == '__main__':
     main()
